@@ -98,7 +98,7 @@ test("keeps Connect, Explore, and the corrected first cue in the persistent head
   const navBlock = app.split("const navItems = [")[1].split("] as const;")[0];
   assert.equal((navBlock.match(/label: "/g) ?? []).length, 6);
   for (const label of ["The partnership", "Proven together", "Play · Collect · Grow", "Selected case files", "Individual depth", "Start a conversation"]) {
-    assert.match(navBlock, new RegExp(`label: "${label.replace(/[·]/g, "\\·")}"`));
+    assert.ok(navBlock.includes(`label: "${label}"`), `Missing navigation label: ${label}`);
   }
   assert.doesNotMatch(app, /hamburger|menu-lines|Open presentation navigation/);
 });
